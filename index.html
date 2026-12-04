@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyCast | Weather & Climate</title><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">☀ SkyCast</a><nav>
+<a class="active" href="index.html">Home</a><a href="weather.html">Weather</a><a href="forecast.html">Forecast</a><a href="climate.html">Climate</a>
+</nav></header>
+<main class="container">
+<section class="hero"><div><p class="eyebrow">WEATHER, MADE SIMPLE</p><h1>Understand your sky.<br><span>Plan your day.</span></h1>
+<p class="lead">Simple current conditions, a 7-day forecast and helpful climate information — all in one place.</p>
+<form class="search" id="cityForm"><input id="cityInput" placeholder="Enter a city (e.g. Chennai)" aria-label="City name" required><button>Search</button></form>
+<p class="hint" id="homeStatus">Try a city to see its latest weather.</p></div>
+<div class="hero-art"><div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div><div class="art-label">Your weather<br>at a glance</div></div></section>
+<section class="section"><div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2>Your weather dashboard</h2></div></div>
+<div class="card-grid">
+<a class="feature-card" href="weather.html"><span class="feature-icon">🌤️</span><h3>Current Weather</h3><p>Temperature, feels-like conditions, wind and humidity.</p><span class="card-link">Check weather →</span></a>
+<a class="feature-card" href="forecast.html"><span class="feature-icon">📅</span><h3>7-Day Forecast</h3><p>See upcoming daily temperatures and weather conditions.</p><span class="card-link">View forecast →</span></a>
+<a class="feature-card" href="climate.html"><span class="feature-icon">🌍</span><h3>Climate Insights</h3><p>Explore climate indicators and understand long-term patterns.</p><span class="card-link">Explore climate →</span></a>
+</div></section>
+<section class="note"><strong>About this project</strong><p>SkyCast is a beginner-friendly frontend project. It fetches weather data from Open-Meteo and displays it in a clean, responsive interface.</p></section>
+</main><footer>SkyCast · Weather & Climate Explorer · Educational project</footer>
+<script src="js/app.js"></script><script>document.getElementById('cityForm').addEventListener('submit', async e=>{e.preventDefault(); const city=document.getElementById('cityInput').value.trim(); const s=document.getElementById('homeStatus'); s.textContent='Finding '+city+'…'; const place=await SkyCast.findCity(city); if(place){localStorage.setItem('skycastPlace',JSON.stringify(place)); location.href='weather.html';}else{s.textContent='City not found. Try another spelling.';}});</script>
+</body></html>

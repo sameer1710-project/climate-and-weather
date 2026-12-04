@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>7-Day Forecast | SkyCast</title><link rel="stylesheet" href="css/style.css"></head>
+<body><header class="topbar"><a class="brand" href="index.html">☀ SkyCast</a><nav><a href="index.html">Home</a><a href="weather.html">Weather</a><a class="active" href="forecast.html">Forecast</a><a href="climate.html">Climate</a></nav></header>
+<main class="container page"><p class="eyebrow">LOOK AHEAD</p><h1>7-day forecast</h1><p class="lead">A simple view of the weather expected over the next week.</p>
+<form class="search" id="cityForm"><input id="cityInput" placeholder="Enter a city (e.g. Bengaluru)" aria-label="City name" required><button>Search</button></form><p class="hint" id="status">Loading forecast…</p><div id="forecastResult" class="forecast-grid"></div></main>
+<footer>Weather data: Open-Meteo · SkyCast educational project</footer><script src="js/app.js"></script><script>
+(async()=>{let p=SkyCast.getPlace()||await SkyCast.findCity('Chennai');if(p){document.getElementById('cityInput').value=p.name;SkyCast.showForecast(p);}})();
+document.getElementById('cityForm').addEventListener('submit',async e=>{e.preventDefault();let s=document.getElementById('status');s.textContent='Searching…';let p=await SkyCast.findCity(document.getElementById('cityInput').value.trim());if(p){SkyCast.savePlace(p);SkyCast.showForecast(p);}else s.textContent='City not found. Please try again.';});
+</script></body></html>

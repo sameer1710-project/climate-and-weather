@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Climate Insights | SkyCast</title><link rel="stylesheet" href="css/style.css"></head>
+<body><header class="topbar"><a class="brand" href="index.html">☀ SkyCast</a><nav><a href="index.html">Home</a><a href="weather.html">Weather</a><a href="forecast.html">Forecast</a><a class="active" href="climate.html">Climate</a></nav></header>
+<main class="container page"><p class="eyebrow">THE BIGGER PICTURE</p><h1>Climate insights</h1><p class="lead">Explore simple climate indicators for a selected location.</p>
+<form class="search" id="cityForm"><input id="cityInput" placeholder="Enter a city (e.g. Hyderabad)" aria-label="City name" required><button>Search</button></form><p class="hint" id="status">Loading climate indicators…</p>
+<section id="climateResult" class="climate-panel hidden"></section>
+<section class="note"><strong>Weather vs. climate</strong><p>Weather describes short-term atmospheric conditions. Climate describes typical patterns over a much longer period, often 30 years or more. This page displays recent annual indicators as an educational snapshot; it is not a full climate assessment.</p></section>
+</main><footer>Climate data: Open-Meteo · SkyCast educational project</footer><script src="js/app.js"></script><script>
+(async()=>{let p=SkyCast.getPlace()||await SkyCast.findCity('Chennai');if(p){document.getElementById('cityInput').value=p.name;SkyCast.showClimate(p);}})();
+document.getElementById('cityForm').addEventListener('submit',async e=>{e.preventDefault();let s=document.getElementById('status');s.textContent='Searching…';let p=await SkyCast.findCity(document.getElementById('cityInput').value.trim());if(p){SkyCast.savePlace(p);SkyCast.showClimate(p);}else s.textContent='City not found. Please try again.';});
+</script></body></html>

@@ -1,38 +1,25 @@
-# climate-and-weather
-# ☀️ SkyCast – Weather & Climate Clone App
+# SkyCast – Weather & Climate Clone App
 
-## 📌 About the Project
-SkyCast is a simple and responsive Weather & Climate web application. It helps users check current weather conditions, view a 7-day weather forecast, and explore basic climate information for different cities.
+A beginner-friendly, frontend-only weather and climate website with four pages. Users can search for a city and view current weather, a 7-day forecast, and a simple recent-weather snapshot.
 
-The application uses HTML, CSS, JavaScript, and the Open-Meteo API to display weather information.
+## 1. Project pages
 
-## ✨ Features
+| Page | File | What it does |
+|---|---|---|
+| Home | `index.html` | Landing page, city search and links to features |
+| Current Weather | `weather.html` | Temperature, feels-like temperature, humidity, wind and precipitation |
+| 7-Day Forecast | `forecast.html` | Daily weather conditions, maximum/minimum temperature and rain probability |
+| Climate Insights | `climate.html` | Recent temperature and rain-probability indicators with a weather-vs-climate explanation |
 
-- 🌤️ Current weather information
-- 🔍 Search weather by city name
-- 🌡️ Temperature and feels-like temperature
-- 💧 Humidity information
-- 💨 Wind speed
-- 📅 7-day weather forecast
-- 🌍 Basic climate insights
-- 📱 Responsive design for mobile and desktop
+## 2. Technologies used
 
-## 📄 Website Pages
+- **HTML5** – creates the four web pages and their content.
+- **CSS3** – provides layout, colors, cards and responsive design.
+- **JavaScript** – handles city search, API requests and page updates.
+- **Open-Meteo API** – supplies geocoding and weather data. It can be used without an API key for this educational project.
+- **Local Storage** – remembers the last selected city in the browser.
 
-1. **Home Page:** Introduction and navigation to all sections.
-2. **Weather Page:** Displays current weather conditions.
-3. **Forecast Page:** Displays the next 7 days of weather.
-4. **Climate Page:** Displays recent temperature and rainfall indicators.
-
-## 🛠️ Technologies Used
-
-- HTML5 – Website structure
-- CSS3 – Styling and responsive design
-- JavaScript – Functionality and API integration
-- Open-Meteo API – Weather and geocoding data
-- Local Storage – Stores the last searched city
-
-## 📁 Project Structure
+## 3. Folder structure
 
 ```text
 weather_climate_clone/
@@ -41,64 +28,63 @@ weather_climate_clone/
 ├── weather.html
 ├── forecast.html
 ├── climate.html
+├── README.md
 │
 ├── css/
 │   └── style.css
 │
-├── js/
-│   └── app.js
-│
-└── README.md
+└── js/
+    └── app.js
 ```
 
-## 🚀 How to Run the Project
+## 4. How to run the project
 
-1. Download or clone this repository.
-2. Open the project folder in Visual Studio Code.
-3. Install the Live Server extension.
-4. Open `index.html`.
-5. Right-click and select **Open with Live Server**.
-6. Enter a city name to view weather information.
+1. Download and extract `weather_climate_clone.zip`.
+2. Open the extracted folder in Visual Studio Code.
+3. Install the **Live Server** extension if it is not already installed.
+4. Right-click `index.html`.
+5. Select **Open with Live Server**.
+6. Enter a city name, such as Chennai, Mumbai or Bengaluru.
+7. Use the navigation links to open the other three pages.
 
-**Note:** An active internet connection is required to fetch weather data.
+An internet connection is required because the app fetches live data from Open-Meteo. If the data does not appear, check your internet connection and try again.
 
-## 🌐 API Used
+## 5. API used
 
-**Open-Meteo API**
+The app uses these public Open-Meteo endpoints:
 
-- Geocoding API: https://geocoding-api.open-meteo.com/
-- Weather API: https://api.open-meteo.com/
+- Geocoding: `https://geocoding-api.open-meteo.com/v1/search`
+- Forecast: `https://api.open-meteo.com/v1/forecast`
 
-The Geocoding API converts city names into geographical coordinates. The Weather API uses these coordinates to retrieve weather information.
+The geocoding API converts a city name into latitude and longitude. The forecast API uses those coordinates to return current weather and daily forecast information. No secret API key is stored in the project.
 
-## 🎯 Project Objective
+## 6. Main features
 
-The main objective of this project is to develop a beginner-friendly weather application that provides useful weather information through a simple and user-friendly interface.
+- Search weather by city name.
+- Display current temperature and weather condition.
+- Show feels-like temperature, humidity, wind speed and precipitation.
+- Display a 7-day forecast.
+- Show a small recent-weather snapshot on the Climate page.
+- Save the last searched city using browser local storage.
+- Responsive layout for desktop and mobile screens.
 
-## 🔮 Future Improvements
+## 7. Important note about climate data
 
-- Weather charts and graphs
-- Air quality information
-- Weather alerts
-- Historical climate analysis
-- Favourite city functionality
-- Backend and database integration
+Weather and climate are not the same. Weather means short-term atmospheric conditions. Climate means long-term patterns, usually assessed over periods of around 30 years or more.
 
-## ⚠️ Project Scope
+For a simple beginner demonstration, the Climate page calculates indicators from the latest 7-day forecast data. These are **recent-weather indicators, not official long-term climate averages**. A future version can use historical climate datasets to calculate 30-year averages.
 
-This is a frontend-only educational project. The Climate page displays recent weather indicators and does not represent official long-term climate averages.
+## 8. Limitations and future improvements
 
-## 👨‍💻 Author
+- This is a frontend-only project. It has no database, login system or custom backend.
+- API data requires an internet connection.
+- City names must be recognised by the geocoding service.
+- Climate information is a simplified recent snapshot.
 
-**Syed Sameer Ahamed**
+Possible future improvements include adding charts, air-quality information, severe-weather alerts, saved favourite cities, historical climate charts and a backend database.
 
-B.Tech – Computing Data Science  
-Sai University
+## 9. Credits
 
-## 📜 Credits
+Weather and geocoding data: [Open-Meteo](https://open-meteo.com/)
 
-Weather data provided by [Open-Meteo](https://open-meteo.com/).
-
----
-
-⭐ If you like this project, consider giving the repository a star!
+This project is created for learning and academic demonstration. It is not intended for emergency weather decisions.

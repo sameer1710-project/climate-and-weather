@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Current Weather | SkyCast</title><link rel="stylesheet" href="css/style.css"></head>
+<body><header class="topbar"><a class="brand" href="index.html">☀ SkyCast</a><nav><a href="index.html">Home</a><a class="active" href="weather.html">Weather</a><a href="forecast.html">Forecast</a><a href="climate.html">Climate</a></nav></header>
+<main class="container page"><p class="eyebrow">RIGHT NOW</p><h1>Current weather</h1><p class="lead">Get the latest conditions for a city.</p>
+<form class="search" id="cityForm"><input id="cityInput" placeholder="Enter a city (e.g. Mumbai)" aria-label="City name" required><button>Search</button></form>
+<p class="hint" id="status">Loading weather…</p><section id="weatherResult" class="weather-panel hidden"></section></main>
+<footer>Weather data: Open-Meteo · SkyCast educational project</footer><script src="js/app.js"></script><script>
+(async()=>{let p=SkyCast.getPlace();if(!p){p=await SkyCast.findCity('Chennai');}if(p){document.getElementById('cityInput').value=p.name;SkyCast.showCurrent(p);}else document.getElementById('status').textContent='Could not load a default city.'})();
+document.getElementById('cityForm').addEventListener('submit',async e=>{e.preventDefault();let s=document.getElementById('status');s.textContent='Searching…';let p=await SkyCast.findCity(document.getElementById('cityInput').value.trim());if(p){SkyCast.savePlace(p);SkyCast.showCurrent(p);}else s.textContent='City not found. Please try again.';});
+</script></body></html>

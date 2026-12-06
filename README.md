@@ -10,6 +10,7 @@ A beginner-friendly, frontend-only weather and climate website with four pages. 
 | Current Weather | `weather.html` | Temperature, feels-like temperature, humidity, wind and precipitation |
 | 7-Day Forecast | `forecast.html` | Daily weather conditions, maximum/minimum temperature and rain probability |
 | Climate Insights | `climate.html` | Recent temperature and rain-probability indicators with a weather-vs-climate explanation |
+| live site | file:///C:/Users/HP/Downloads/weather_climate_clone/weather_climate_clone/index.html
 
 ## 2. Technologies used
 
